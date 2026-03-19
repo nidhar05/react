@@ -11,21 +11,17 @@ export default function Checkout() {
     const navigate = useNavigate();
     const location = useLocation();
 
-    // ✅ For Buy Now
     const singleProduct = location.state?.product;
 
-    // ✅ Decide items
     const items = singleProduct
         ? [{ ...singleProduct, qty: 1 }]
         : cart;
 
-    // ✅ Total
     const total = items.reduce(
         (sum, item) => sum + item.price * item.qty,
         0
     );
 
-    // States
     const [method, setMethod] = useState("COD");
     const [cardNumber, setCardNumber] = useState("");
     const [cvv, setCvv] = useState("");
@@ -33,7 +29,6 @@ export default function Checkout() {
     const [msg, setMsg] = useState("");
     const [loading, setLoading] = useState(false);
 
-    // 📅 Delivery date
     const deliveryDate = new Date();
     deliveryDate.setDate(deliveryDate.getDate() + 3);
 
@@ -41,25 +36,22 @@ export default function Checkout() {
         setMsg("");
         setLoading(true);
 
-        // ❌ UPI validation
         if (method === "UPI") {
             if (!upi) {
-                setMsg("❌ Please enter UPI ID");
-                setLoading(false);   // stop loading
-                return;              // 🚨 STOP EXECUTION
+                setMsg("Please enter UPI ID");
+                setLoading(false);   
+                return;              
             }
         }
 
-        // ❌ Card validation
         if (method === "Card") {
             if (!cardNumber || !cvv) {
-                setMsg("❌ Please enter card details");
-                setLoading(false);   // stop loading
-                return;              // 🚨 STOP EXECUTION
+                setMsg("Please enter card details");
+                setLoading(false);   
+                return;              
             }
         }
 
-        // ✅ Continue payment
         setTimeout(() => {
             try {
                 placeOrder(items, total);

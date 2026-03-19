@@ -21,7 +21,6 @@ export default function Orders() {
             <div className="card" key={order.id}>
               <h3>Order ID: {order.id}</h3>
 
-              {/* Items */}
               {order.items.map((item) => (
                 <p key={item.id}>
                   {item.name} - ₹{item.price} × {item.qty}
@@ -31,7 +30,6 @@ export default function Orders() {
               <p><b>Total:</b> ₹{order.total}</p>
               <p><b>Delivery:</b> {order.delivery}</p>
 
-              {/* Status */}
               <p
                 style={{
                   color:

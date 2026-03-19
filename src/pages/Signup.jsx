@@ -12,26 +12,24 @@ export default function Signup() {
   const navigate = useNavigate();
 
   const handleSignup = () => {
-    // Already logged in
     if (user) {
-      setMsg("⚠️ You are already logged in!");
+      setMsg("You are already logged in!");
       return;
     }
 
-    // Empty fields
     if (!email || !password) {
-      setMsg("❌ Please fill all fields");
+      setMsg("Please fill all fields");
       return;
     }
 
     const res = signup(email, password);
 
     if (!res.success) {
-      setMsg("⚠️ " + res.message);
+      setMsg(res.message);
       return;
     }
 
-    setMsg("✅ Signup successful! Please login.");
+    setMsg("Signup successful! Please login.");
 
     setTimeout(() => {
       navigate("/login");

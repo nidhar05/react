@@ -36,19 +36,16 @@ export default function Cart() {
                 <h3>{item.name}</h3>
                 <p>₹{item.price}</p>
 
-                {/* Quantity */}
                 <div className="qty">
                   <button onClick={() => decreaseQty(item.id)}>-</button>
                   <span>{item.qty}</span>
                   <button onClick={() => increaseQty(item.id)}>+</button>
                 </div>
 
-                {/* ✅ ITEM TOTAL */}
                 <p className="item-total">
                   Item Total: ₹{item.price * item.qty}
                 </p>
 
-                {/* Remove */}
                 <button
                   className="remove"
                   onClick={() => removeFromCart(item.id)}

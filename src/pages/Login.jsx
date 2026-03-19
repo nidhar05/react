@@ -12,26 +12,23 @@ export default function Login() {
   const navigate = useNavigate();
 
   const handleLogin = () => {
-    // Already logged in
     if (user) {
-      setMsg("⚠️ You are already logged in!");
+      setMsg("You are already logged in!");
       return;
     }
-
-    // Empty fields
     if (!email || !password) {
-      setMsg("❌ Please fill all fields");
+      setMsg("Please fill all fields");
       return;
     }
 
     const res = login(email, password);
 
     if (!res.success) {
-      setMsg("❌ " + res.message);
+      setMsg(res.message);
       return;
     }
 
-    setMsg("✅ Login successful!");
+    setMsg("Login successful!");
 
     setTimeout(() => {
       navigate("/");
